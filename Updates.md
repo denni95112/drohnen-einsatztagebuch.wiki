@@ -1,45 +1,72 @@
 # Updates
 
-Das Drohnen-Einsatztagebuch bietet ein **integriertes Update-System**: Sie werden in der Kopfzeile über neue Versionen informiert und können als Administrator Updates direkt über die Weboberfläche einspielen.
+Admins installieren neue Versionen mit dem **Update-Tool** direkt in der App.
+
+> [!WARNING]
+> **Vor dem Update von Version 1.1.4 oder älter unbedingt lesen:** Der Updater dieser Versionen löscht Dateien, die nicht zum Release gehören. Liegt die Datenbank im Programmordner (z. B. `einsatzbuch.db`), **wird sie beim Update gelöscht**. Auch die `.htaccess` wird gelöscht, danach ist die App unter Apache nicht mehr erreichbar.
+>
+> So geht es sicher:
+> 1. Als Admin auf der Startseite „Administration“ öffnen, die Datenbank herunterladen und aufbewahren.
+> 2. Die Datei `updater/updater.php` auf dem Server durch die Datei aus dem [neuen Release](https://github.com/denni95112/drohnen-einsatztagebuch/releases/latest) ersetzen. Sie liegt dort in „Source code (zip)“.
+> 3. Erst danach das Update starten.
+>
+> Der Updater ab Version 1.1.5 hat diesen Fehler nicht mehr. Der alte Updater ersetzt sich aber **nicht selbst**: Haben Sie ohne Schritt 2 auf 1.1.5 aktualisiert, ersetzen Sie `updater/updater.php` nachträglich, bevor Sie das nächste Update starten.
 
 ---
 
-## Benachrichtigung über neue Versionen
+## Was ändert sich mit Version 1.1.5?
 
-Wenn eine **neuere Version** der Anwendung auf GitHub verfügbar ist, erscheint in der **Kopfzeile** ein Hinweis (Glocke 🔔 und „Neu“). Details: [Kopfzeilen-Benachrichtigungen](Kopfzeilen-Benachrichtigungen).
-
-- **Als Admin**: Ein Klick führt Sie zum **Update-Tool** innerhalb der Anwendung. Dort können Sie das Update durchführen.
-- **Als normaler Nutzer**: Ein Klick öffnet die GitHub-Release-Seite in einem neuen Tab. Die eigentliche Installation muss ein Administrator vornehmen.
-
----
-
-## Update durchführen (als Admin)
-
-1. **Als [Admin anmelden](Admin-Login).**
-2. Auf den **Update-Hinweis** in der Kopfzeile klicken **oder** direkt die Update-Seite aufrufen: `.../updater/updater_page.php`
-3. Im Update-Tool auf **„Auf Updates prüfen“** klicken.
-4. Wenn ein Update verfügbar ist: **„Jetzt aktualisieren“** wählen und den Anweisungen folgen.
-
-Das System lädt die neue Version von GitHub herunter, entpackt sie und wendet sie auf die Installation an. Wichtige Dateien (z.B. Konfiguration, Datenbank, Uploads) werden in der Regel **nicht** überschrieben (Backup/Rollback-Optionen je nach Version).
+- **Neu anmelden**: Nach dem Update müssen sich alle einmal neu [anmelden](Anmeldung-Login). Die Passwörter bleiben gleich.
+- **Lese-Links neu teilen**: Früher geteilte Lese-Links und QR-Codes sind ungültig. Jeder neue Link öffnet nur noch seinen Einsatz. Siehe [Lese-Modus und QR-Code](Lese-Modus-QR-Code).
+- **Abgeschlossene Einsätze** lassen sich nicht mehr ändern, außer der Einsatznummer.
 
 ---
 
-## Wichtige Hinweise
+## Neue Version erkennen
 
-- **Backup**: Vor größeren Updates wird empfohlen, die Datenbank (`config.php` und Datenbankpfad) und ggf. das gesamte Installationsverzeichnis zu sichern.
-- **Berechtigungen**: Das Webserver-Benutzerkonto muss Schreibrechte auf das Projektverzeichnis haben, damit Dateien aktualisiert werden können.
-- **Internet**: Für den Abruf der Releases wird eine Verbindung zur GitHub-API (bzw. zu den Release-Dateien) benötigt (cURL).
-- **Nur Admins**: Das Update-Tool ist nur für Administratoren zugänglich.
+Gibt es eine neuere Version, steht im Menü **„Version … verfügbar“**. Als Admin öffnen Sie damit das Update-Tool, als Nutzer das Release auf GitHub. Siehe [Hinweise im Menü](Kopfzeilen-Benachrichtigungen).
+
+---
+
+## Update durchführen
+
+1. Als [Admin anmelden](Admin-Login) und unter **[„Verwaltung“](Verwaltung)** die **Datenbank herunterladen**.
+2. Im Bereich „Updates“ auf **„Update-Tool öffnen“** klicken. Es sucht sofort nach einer neuen Version. **„Auf Updates prüfen“** wiederholt die Suche, höchstens einmal pro Minute.
+3. Gibt es eine neue Version, stehen dort die Änderungen. Klicken Sie auf **„Jetzt aktualisieren“** und bestätigen Sie die Rückfrage.
+4. Lassen Sie die Seite offen, bis **„Update abgeschlossen“** erscheint. Das kann einige Minuten dauern.
+5. Klicken Sie auf **„Seite neu laden“**.
+
+Starten Sie kein Update während eines laufenden Einsatzes.
+
+---
+
+## Was passiert mit meinen Daten?
+
+- **Datenbank, Konfiguration, Logo und Bibliotheken** bleiben erhalten.
+- **Programmdateien** werden ersetzt, auch die `.htaccess`. Eigene Änderungen daran müssen Sie danach neu eintragen.
+- **Backup**: Vor jedem Update sichert die App die Programmdateien, Konfiguration, hochgeladene Dateien und Bibliotheken im Ordner `backups/`. Die **Datenbank** ist nur enthalten, wenn sie im Unterordner `db/` liegt. Laden Sie sie deshalb vorher herunter.
+- **Fehlschlag**: Die App stellt den alten Stand wieder her. Ein neuer Versuch ist nach 5 Minuten möglich.
+
+---
+
+## Voraussetzungen
+
+- Die PHP-Erweiterung **zip**. Fehlt sie, zeigt das Update-Tool eine Anleitung zur Installation.
+- Der Webserver darf in den Programmordner schreiben.
+- Der Server erreicht `api.github.com` und `github.com`.
+- Meldet das Update-Tool einen Zertifikatsfehler (z. B. PHP unter Windows), legen Sie die Datei [cacert.pem](https://curl.se/ca/cacert.pem) in den Programmordner.
+
+Der Ablauf wird in `logs/updater.log` protokolliert.
 
 ---
 
 ## Manuelles Update
 
-Falls das integrierte Update fehlschlägt oder Sie ohne Update-Tool arbeiten:
+Falls das Update-Tool nicht funktioniert:
 
-1. Aktuelle Version von GitHub herunterladen (Releases).
-2. Datenbank und `config/config.php` sowie ggf. `uploads/` und `lib/` sichern.
-3. Neue Dateien entpacken und in das Installationsverzeichnis kopieren – **ohne** config, Datenbank und Uploads zu überschreiben.
-4. Prüfen, ob die Anwendung wieder korrekt läuft.
+1. Datenbank, `config/`, `uploads/` und `lib/` sichern.
+2. Die neue Version bei den [Releases auf GitHub](https://github.com/denni95112/drohnen-einsatztagebuch/releases) als „Source code (zip)“ herunterladen und entpacken.
+3. Den Inhalt des entpackten Ordners in den Programmordner kopieren und vorhandene Dateien ersetzen, auch die `.htaccess`. Nichts vorher löschen: Datenbank, `config/config.php`, `uploads/` und `lib/` sind im ZIP nicht enthalten.
+4. App öffnen und unten auf der Seite die Versionsnummer prüfen.
 
 ---

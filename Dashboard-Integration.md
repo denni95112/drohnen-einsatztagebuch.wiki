@@ -1,69 +1,68 @@
-# Dashboard-Integration
+# Verbindung zum Flug- und Dienstbuch
 
-Die **Dashboard-Integration** verbindet das Drohnen-Einsatztagebuch mit dem **[Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch)**. Wenn aktiviert, werden Piloten, Drohnen und Flugstandorte vom Flug-Dienstbuch geladen, und Flüge können dorthin übertragen werden.
+Das Einsatztagebuch lässt sich mit dem **[Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch)** verbinden. Personal, Drohnen und Flugstandorte kommen dann von dort, und Flüge werden nach der Landung dorthin übertragen. Die Verbindung ist optional.
 
 ---
 
-## Was bringt die Integration?
+## Was bringt die Verbindung?
 
-| Funktion | Beschreibung |
-|---------|--------------|
-| **Personal/Piloten** | Die Piloten aus dem Flug-Dienstbuch erscheinen im Einsatztagebuch als Personal (Gruppenführer, dokumentierende Person, anwesendes Personal). Keine doppelte Pflege. |
-| **Drohnen** | Die Drohnen aus dem Flug-Dienstbuch stehen in der Einsatzdokumentation (Quick Actions) zur Auswahl. |
-| **Flugstandorte** | Flugstandorte können vom Flug-Dienstbuch genutzt werden (z.B. für Flug-Übernahme in die Dokumentation). |
-| **Flugdaten** | Flüge können vom Einsatztagebuch an das Flug-Dienstbuch über die API übermittelt werden. |
+| Daten | Wirkung |
+|-------|---------|
+| **Personal** | Die aktiven Piloten des Flug- und Dienstbuchs stehen als Gruppenführung, Dokumentation, anwesendes Personal, Pilot und Co-Pilot zur Auswahl. Wer dort wegen seiner Lizenz gesperrt ist, kann nur als Co-Pilot gewählt werden. |
+| **Drohnen** | Im laufenden Einsatz erscheinen die Drohnen des Flug- und Dienstbuchs. Der Eintrag „Simulator“ wird ausgelassen. |
+| **Flugstandorte** | Im laufenden Einsatz können Sie je Drohne einen Flugstandort der letzten 7 Tage wählen. |
+| **Neuer Standort** | Bei einem [neuen Einsatz](Neuer-Einsatz) legt „Auch als Standort im Flug- und Dienstbuch anlegen“ den Einsatzort dort an. Dafür sind Koordinaten nötig. |
+| **Flüge** | Nach einem Klick auf „Gelandet“ wird der Flug mit Pilot, Drohne, Akku-Nummer, Start- und Landezeit und gewähltem Standort automatisch eingetragen. |
 
 ---
 
 ## Voraussetzungen
 
-- Eine lauffähige Installation des **Drohnen-Flug-und-Dienstbuchs** mit erreichbarer URL.
-- Im Flug-Dienstbuch: **API-Token** erzeugen (Administration → API-Tokens). Ohne Token ist die API-Authentifizierung nicht möglich.
+- Ein **Drohnen-Flug-und-Dienstbuch**, das der Server des Einsatztagebuchs per HTTP(S) erreicht.
+- Ein **API-Token** aus dem Flug- und Dienstbuch: Als Admin **„Verwaltung“** öffnen, im Bereich **„API-Tokens“** einen Namen eintragen und auf **„Token erstellen“** klicken. Kopieren Sie den Token sofort, er wird nur einmal angezeigt.
 
 ---
 
-## Einrichtung im Einsatztagebuch
+## Verbindung einrichten
 
-### Bei der Ersteinrichtung
+<img src="images/verbindung-flugbuch.png" alt="Verbindung zum Flug- und Dienstbuch mit erfolgreichem Test" width="300">
 
-Unter [Einrichtung](Einrichtung) können Sie optional angeben:
+1. Als [Admin anmelden](Admin-Login) und **[„Verwaltung“](Verwaltung)** öffnen.
+2. Im Bereich **„Verbindung zum Flug- und Dienstbuch“** die **Adresse** eintragen, z. B. `https://mein-server.de/flug-dienstbuch`.
+3. Den **API-Token** einfügen. „Anzeigen“ macht die Eingabe sichtbar.
+4. Auf **„Verbindung testen“** klicken. Der Test prüft die eingetragenen Werte, ohne sie zu speichern.
+5. Bei „Verbindung erfolgreich.“ auf **„Verbindung speichern“** klicken.
 
-- **API-Basis-URL (Flug-Dienstbuch)** – z.B. `https://mein-server.de/flug-dienstbuch`
-- **API-Token** – Der Token aus dem Flug-Dienstbuch (Admin → API-Tokens). Kann auch später in der Administration gesetzt werden.
-
-### Nachträglich in der Administration
-
-1. Als [Admin](Admin-Login) anmelden.
-2. **Administration** öffnen.
-3. Im Bereich **Dashboard-Integration** die **API-Basis-URL** und den **API-Token** eintragen und speichern.
-4. Optional: Verbindung mit **„Verbindung testen“** prüfen.
+Adresse und Token können Sie auch schon bei der [Einrichtung](Einrichtung) eintragen.
 
 ---
 
-## Wo wird die Integration sichtbar?
+## Was ändert sich dadurch?
 
-- **[Personal verwalten](Personal-verwalten)** – Zeigt Hinweis „Daten werden vom Flug-Dienstbuch per API bereitgestellt“. Bearbeitung nur im Flug-Dienstbuch.
-- **[Drohnen verwalten](Drohnen-verwalten)** – Gleicher Hinweis; Drohnen kommen aus dem Flug-Dienstbuch.
-- **[Neuer Einsatz](Neuer-Einsatz)** und **[Dokumentation](Dokumentation)** – Personal- und Drohnenauswahl nutzt die API-Daten. Flüge können an das Dashboard übertragen werden (je nach Implementierung).
-
----
-
-## Verbindung testen
-
-In der Administration gibt es in der Regel eine Schaltfläche **„Verbindung testen“**. Sie prüft, ob die API-URL und der Token gültig sind und das Flug-Dienstbuch erreichbar ist. Bei Fehlern prüfen Sie:
-
-- URL ohne abschließenden Schrägstrich, mit korrektem Protokoll (https/http).
-- Token im Flug-Dienstbuch unter Admin → API-Tokens erzeugt und kopiert.
-- Netzwerk/Firewall: Server des Einsatztagebuchs muss das Flug-Dienstbuch per HTTP(S) erreichen können.
+- **[Personal](Personal-verwalten)** und **[Drohnen](Drohnen-verwalten)** zeigen die Daten aus dem Flug- und Dienstbuch. Ändern können Sie sie nur dort.
+- **Akku**: Vor dem Start ist eine Akku-Nummer von **1 bis 999** Pflicht.
+- **Menü**: Der Eintrag **„Flug- und Dienstbuch“** führt direkt zur anderen App. Er verwendet `dashboard_url` aus `config/config.php`, sonst die Adresse der Verbindung. Die Einrichtung setzt `dashboard_url`; ändert sich die Adresse später, passen Sie den Wert dort ebenfalls an.
 
 ---
 
-## Zusammenfassung
+## Wenn das Flug- und Dienstbuch nicht erreichbar ist
 
-| Schritt | Ort |
-|--------|-----|
-| API-Token erzeugen | Flug-Dienstbuch: Admin → API-Tokens |
-| URL + Token eintragen | Einsatztagebuch: [Einrichtung](Einrichtung) oder Administration |
-| Verbindung testen | Administration → „Verbindung testen“ |
+- Einen neuen Einsatz können Sie trotzdem starten. Zur Auswahl steht das Personal, das bereits im Einsatztagebuch gespeichert ist.
+- Drohnen fehlen beim Öffnen des Einsatzes. Einträge ins Protokoll sind weiterhin möglich.
+- Kann ein Flug nicht übertragen werden, steht er trotzdem im Protokoll. Bei der Drohne erscheint eine Meldung mit Pilot, Uhrzeit und Akku, damit Sie ihn im Flug- und Dienstbuch prüfen und nachtragen können.
+
+---
+
+## Der Test schlägt fehl
+
+- Stimmt die **Adresse**, einschließlich `https://` oder `http://`?
+- Ist der **Token** vollständig kopiert, noch gültig und nicht gelöscht?
+- Erreicht der **Server** des Einsatztagebuchs das Flug- und Dienstbuch? Firewall und Zertifikat prüfen.
+
+---
+
+## Verbindung beenden
+
+Leeren Sie das Feld **„Adresse“** und klicken Sie auf **„Verbindung speichern“**. Danach pflegen Sie Personal und Drohnen wieder im Einsatztagebuch.
 
 ---

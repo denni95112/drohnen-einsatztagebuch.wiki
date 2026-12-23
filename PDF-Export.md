@@ -1,46 +1,51 @@
 # PDF-Export
 
-Das Drohnen-Einsatztagebuch kann **Einsatzberichte als PDF** erzeugen und zum Download anbieten.
+Das Drohnen-Einsatztagebuch erstellt zu jedem Einsatz einen **Einsatzbericht als PDF**, während des Einsatzes und nach dem Abschluss.
 
 ---
 
-## Wann wird ein PDF erzeugt?
+## PDF herunterladen
 
-1. **Beim Abschließen eines Einsatzes**  
-   Auf der [Dokumentation](Dokumentation)-Seite: Wenn Sie auf **„Einsatz abschließen“** klicken, wird automatisch ein PDF-Bericht generiert und zum Download angeboten. Der Einsatz wird mit Endzeit abgeschlossen.
+1. **In der Dokumentation**  
+   Unten auf der Seite [Dokumentation](Dokumentation) auf **„PDF erstellen“** klicken. Das können alle angemeldeten Nutzer.
 
 2. **Aus der Einsatzliste**  
-   In der [Einsatzliste](Einsatzliste) (nur für Admins) steht pro Einsatz ein Link **„PDF herunterladen“**. Ein Klick darauf lädt den Bericht für diesen Einsatz als PDF.
+   In der [Einsatzliste](Einsatzliste) beim gewünschten Einsatz auf **„PDF“** klicken (nur für Admins).
 
 3. **API**  
-   Über die API kann ein PDF abgerufen werden: `GET /api/v1/einsatz/{id}/pdf` (mit gültiger Authentifizierung).
+   `GET /api/v1/einsatz/{id}/pdf` (nur mit gültiger Anmeldung).
+
+Beim Abschließen eines Einsatzes entsteht kein PDF. Laden Sie es danach mit „PDF erstellen“ herunter, damit Einsatzende und alle Einträge enthalten sind.
 
 ---
 
 ## Inhalt des PDF-Berichts
 
-Der Bericht enthält in der Regel:
+<img src="images/pdf-bericht.png" alt="Erste Seite eines Einsatzberichts" width="500">
 
-- Einsatznummer, Adresse, Einsatzart
-- Zeitraum (Startzeit, Endzeit)
-- Gruppenführer, dokumentierende Person
+- Name der Einheit
+- Einsatznummer, Adresse, GPS-Koordinaten und Art des Einsatzes
+- Gruppenführer und dokumentierende Person
+- Beginn und Ende (bei laufenden Einsätzen ist das Ende leer)
 - Anwesendes Personal
-- Chronologische Dokumentation (Einträge und Quick Actions mit Zeitstempel)
+- Dokumentation: alle Protokolleinträge mit Nummer und Zeitpunkt, der älteste zuerst
 
-Das genaue Layout hängt von der jeweiligen Version der Anwendung ab.
+Ist dem Einsatz eine UAV-BOS-Mission zugeordnet, folgen Missionsdaten, eingesetzte Drohnen, Flugroute und Flugbücher, siehe [UAV-BOS](UAV-BOS).
 
 ---
 
 ## Voraussetzungen
 
-- Die **dompdf**-Bibliothek muss installiert sein. Sie wird bei der [Einrichtung](Einrichtung) angeboten (Download im Setup). Ohne dompdf kann kein PDF erzeugt werden.
-- Für die Einsatzliste bzw. API ist ein gültiger Login bzw. Admin-Login nötig.
+- Die Bibliothek **dompdf** muss installiert sein. Das geht bei der [Einrichtung](Einrichtung) oder später unter [„Verwaltung“](Verwaltung) → „Bibliotheken“.
+- Auf dem Server müssen die PHP-Erweiterungen **mbstring** und **dom** aktiv sein.
+
+Fehlt etwas davon, erscheint auf der Seite [Dokumentation](Dokumentation) eine Meldung mit dem Grund.
 
 ---
 
 ## Hinweise
 
-- **Speichern**: Nach dem Download können Sie die PDF-Datei lokal speichern oder archivieren.
-- **Lese-Modus**: Zum Teilen der Dokumentation ohne Login eignet sich der [Lese-Modus und QR-Code](Lese-Modus-QR-Code); für offizielle Berichte ist der PDF-Export gedacht.
+- **Nicht gespeichert**: Die App erstellt das PDF bei jedem Klick neu und legt es nicht ab. Bewahren Sie den Bericht selbst auf.
+- **Lese-Modus**: Zum Mitlesen ohne Anmeldung gibt es den [Lese-Modus](Lese-Modus-QR-Code).
 
 ---

@@ -1,24 +1,46 @@
 # Anmeldung (Login)
 
-Die **Anmeldung** ist der erste Schritt, um das Einsatztagebuch zu nutzen. Ohne gültige Anmeldung können Sie keine Einsätze erfassen oder Dokumentation einsehen.
+Ohne Anmeldung können Sie keine Einsätze erfassen oder öffnen. Ausnahme ist der [Lese-Modus](Lese-Modus-QR-Code): Ein Lese-Link zeigt genau einen Einsatz ohne Anmeldung.
 
 ---
 
 ## So melden Sie sich an
 
-1. Öffnen Sie die Anwendung im Browser (z.B. über die Adresse, die Ihnen mitgeteilt wurde).
-2. Sie sehen die **Login-Seite** mit einem Passwortfeld.
-3. Geben Sie das **gemeinsame Passwort** ein – alle Nutzer verwenden dasselbe Passwort; es gibt keine einzelnen Benutzerkonten.
-4. Klicken Sie auf **„Einloggen“**.
+![Anmeldeseite mit Passwortfeld](images/anmeldung.png)
 
-Nach erfolgreicher Anmeldung werden Sie automatisch zur [Startseite](Startseite) weitergeleitet.
+1. Öffnen Sie die Adresse des Einsatztagebuchs im Browser.
+2. Geben Sie im Feld **„Passwort“** das gemeinsame Passwort Ihrer Einheit ein. Es gibt keine einzelnen Benutzerkonten.
+3. Klicken Sie auf **„Anmelden“**.
+
+Danach öffnet sich die [Startseite](Startseite). Sie bleiben auf dem Gerät **30 Tage angemeldet**. Mit **„Abmelden“** im Menü beenden Sie die Anmeldung vorher.
+
+---
+
+## Nutzer oder Admin
+
+Das Formular ist für alle gleich. Mit dem **Anmelde-Passwort** melden Sie sich als Nutzer an, mit dem **Admin-Passwort** als Admin. Die Unterschiede stehen unter [Als Admin anmelden](Admin-Login).
 
 ---
 
 ## Hinweise
 
-- **Falsches Passwort**: Wenn das Passwort falsch ist, erscheint eine Fehlermeldung. Bei zu vielen Fehlversuchen kann die Anmeldung vorübergehend blockiert werden (Rate Limiting).
-- **Passwort vergessen**: Das Passwort wird bei der [Einrichtung](Einrichtung) festgelegt. Bei Verlust muss ein Administrator die Konfiguration anpassen oder die Einrichtung erneut durchführen.
-- **Admin-Rechte**: Nach dem normalen Login haben Sie zunächst Nutzerrechte. Für erweiterte Funktionen (Einsatzliste, Administration, Updates) müssen Sie sich zusätzlich als [Admin anmelden](Admin-Login).
+- **Falsches Passwort**: Nach **5 Fehlversuchen** ist die Anmeldung bis zu **15 Minuten** gesperrt. Die Sperre gilt für die IP-Adresse, also auch für andere Geräte, die über denselben Internetanschluss zugreifen.
+- **Anmeldung endet vorzeitig**: Wird ein Passwort geändert, müssen sich alle neu anmelden, die dieses Passwort benutzt haben.
+- **Nach dem Update auf Version 1.1.5** ist einmalig eine neue Anmeldung nötig.
+
+---
+
+## Passwort vergessen
+
+Für das Anmelde-Passwort gibt es kein Feld in der Oberfläche. Wer Zugriff auf den Server hat, setzt ein neues Passwort so:
+
+1. Hash des neuen Passworts erzeugen:
+   ```bash
+   php -r "echo password_hash('NeuesPasswort', PASSWORD_DEFAULT);"
+   ```
+   Verwenden Sie dabei kein Passwort mit `$`, `'`, `"`, `!`, `\` oder `` ` ``, denn die Kommandozeile verändert diese Zeichen.
+2. Den ausgegebenen Text in `config/config.php` in einfachen Anführungszeichen eintragen: bei `password_hash` für das Anmelde-Passwort, bei `admin_password_hash` für das Admin-Passwort.
+
+Ist das Admin-Passwort noch bekannt, ändern Sie es einfacher unter [Verwaltung](Verwaltung).
 
 ---

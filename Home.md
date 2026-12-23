@@ -8,30 +8,51 @@ Willkommen im Wiki zum **Drohnen-Einsatztagebuch**! Diese Anwendung unterstützt
 
 Das Drohnen-Einsatztagebuch ist eine Webanwendung, mit der Sie:
 
-- **Einsätze erfassen** – Adresse, Einsatzart, Gruppenführer und dokumentierende Person festhalten
-- **Live dokumentieren** – Während des Einsatzes Einträge, Drohnenstarts/-landungen, Personensuche und Warnungen erfassen
+- **Einsätze erfassen** – Art des Einsatzes, Einsatzort, Gruppenführung, Dokumentation und anwesendes Personal festhalten
+- **Live dokumentieren** – Während des Einsatzes Starts, Landungen, gefundene Personen, Störungen und eigene Einträge protokollieren
 - **Personal und Drohnen verwalten** – Stammdaten für Einsätze und Dokumentation pflegen
 - **PDF-Berichte erstellen** – Einsatzberichte als PDF exportieren
-- **Teilen** – QR-Code für einen Lese-Modus ohne Login erzeugen
-- **Optional mit Flug-Dashboard verbinden** – Piloten, Drohnen und Flugstandorte aus dem Drohnen-Flug-und-Dienstbuch nutzen
+- **Teilen** – Einen Einsatz per QR-Code oder Link ohne Anmeldung mitlesen lassen
+- **Optional mit dem Flug- und Dienstbuch verbinden** – Personal, Drohnen und Flugstandorte von dort nutzen, Flüge dorthin übertragen
+- **Optional mit UAV-BOS verbinden** – Mission zuordnen, Flughöhen protokollieren und Flugdaten ins PDF übernehmen
 
-Die Anwendung ist webbasiert: Sie öffnen sie im Browser und können von mehreren Geräten aus darauf zugreifen.
+Die Anwendung ist webbasiert: Sie öffnen sie im Browser am Computer, Tablet oder Handy.
+
+> [!WARNING]
+> **Update von Version 1.1.4 oder älter?** Der alte Updater kann Ihre Datenbank löschen. Lesen Sie vorher die Seite [Updates](Updates).
+
+---
+
+## So sieht die App aus
+
+**Startseite** mit laufendem Einsatz, QR-Code zum Mitlesen und früheren Einsätzen:
+
+![Startseite mit laufendem Einsatz](images/startseite.png)
+
+**Laufender Einsatz** mit Drohnen und Protokoll:
+
+![Dokumentation eines laufenden Einsatzes](images/dokumentation.png)
+
+**Am Handy** in heller und dunkler Ansicht (Einsatz und Lese-Modus):
+
+<img src="images/handy-dokumentation.png" alt="Laufender Einsatz am Handy, helle Ansicht" width="300"> <img src="images/handy-lese-modus-dunkel.png" alt="Lese-Modus am Handy, dunkle Ansicht" width="300">
 
 ---
 
 ## Erste Schritte
 
-### Für neue Nutzer
+### App neu installiert
 
-1. **Einrichtung** – Wenn die Anwendung noch nicht eingerichtet ist, folgen Sie der [Einrichtung](Einrichtung).
-2. **Anmeldung** – Unter [Anmeldung (Login)](Anmeldung-Login) erfahren Sie, wie Sie sich einloggen.
-3. **Startseite** – Nach dem Einloggen landen Sie auf der [Startseite](Startseite), von der aus Sie neue Einsätze starten oder den letzten Einsatz öffnen.
+1. **[Einrichtung](Einrichtung)** – Einheit, Passwörter und Speicherort der Datenbank festlegen.
+2. **[Als Admin anmelden](Admin-Login)** – mit dem Admin-Passwort.
+3. **[Personal](Personal-verwalten)** und **[Drohnen](Drohnen-verwalten)** anlegen oder die [Verbindung zum Flug- und Dienstbuch](Dashboard-Integration) einrichten.
 
-### Für bestehende Nutzer
+### Einsatz dokumentieren
 
-- **Startseite** – Neuen Einsatz starten, letzten Einsatz öffnen, QR-Code anzeigen, zur Einsatzliste oder Administration.
-- **Neuer Einsatz** – Adresse, Einsatzart, Gruppenführer und anwesendes Personal erfassen, dann Einsatz starten.
-- **Dokumentation** – Während des Einsatzes Einträge und Quick Actions (Start/Landung, Personensuche, Warnung) nutzen.
+1. **[Anmelden](Anmeldung-Login)** – mit dem gemeinsamen Passwort Ihrer Einheit.
+2. **[Neuen Einsatz starten](Neuer-Einsatz)** – auf der [Startseite](Startseite) oder im Menü unter „Neu“.
+3. **[Dokumentieren](Dokumentation)** – Starts, Landungen und Einträge erfassen, am Ende den Einsatz abschließen.
+4. **[PDF erstellen](PDF-Export)**.
 
 ---
 
@@ -39,29 +60,33 @@ Die Anwendung ist webbasiert: Sie öffnen sie im Browser und können von mehrere
 
 | Seite | Kurzbeschreibung |
 |-------|------------------|
-| [Startseite](Startseite) | Übersicht nach dem Login: neuer Einsatz, letzter Einsatz, QR-Code, Links |
-| [Einsatzliste](Einsatzliste) | Alle Einsätze anzeigen und PDF herunterladen (Admin) |
+| [Einrichtung](Einrichtung) | App beim ersten Start einrichten |
+| [Anmeldung (Login)](Anmeldung-Login) | Anmelden, Sperre nach Fehlversuchen, Passwort vergessen |
+| [Als Admin anmelden](Admin-Login) | Admin-Passwort und Rechte im Vergleich |
+| [Startseite](Startseite) | Laufender oder letzter Einsatz, QR-Code, frühere Einsätze |
 | [Neuer Einsatz](Neuer-Einsatz) | Neuen Einsatz anlegen und starten |
-| [Dokumentation](Dokumentation) | Live-Dokumentation eines Einsatzes mit Einträgen und Quick Actions |
-| [Personal verwalten](Personal-verwalten) | Personal anlegen und bearbeiten |
-| [Drohnen verwalten](Drohnen-verwalten) | Drohnen anlegen und bearbeiten |
+| [Dokumentation](Dokumentation) | Laufenden Einsatz protokollieren und abschließen |
+| [Einsatzliste](Einsatzliste) | Alle Einsätze anzeigen und PDF herunterladen (Admin) |
 | [PDF-Export](PDF-Export) | Einsatzbericht als PDF erstellen |
-| [Lese-Modus und QR-Code](Lese-Modus-QR-Code) | Öffentlichen Lese-Link und QR-Code nutzen |
-| [Admin-Login](Admin-Login) | Als Admin anmelden und erweiterte Rechte nutzen |
-| [Dashboard-Integration](Dashboard-Integration) | Anbindung an das Drohnen-Flug-und-Dienstbuch |
-| [Updates](Updates) | Anwendung aktualisieren |
-| [Kopfzeilen-Benachrichtigungen](Kopfzeilen-Benachrichtigungen) | Symbole in der Kopfzeile und ihre Bedeutung |
-| [Über](Über) | Informationen zum Projekt und zur Version |
-| [Changelog](Changelog) | Änderungen und Updates der Anwendung |
+| [Lese-Modus und QR-Code](Lese-Modus-QR-Code) | Einsatz ohne Anmeldung mitlesen lassen |
+| [Personal verwalten](Personal-verwalten) | Personal anlegen und bearbeiten (Admin) |
+| [Drohnen verwalten](Drohnen-verwalten) | Drohnen anlegen und bearbeiten (Admin) |
+| [Verwaltung](Verwaltung) | Datenbank sichern, Einstellungen, Verbindungen, Logo (Admin) |
+| [Verbindung zum Flug- und Dienstbuch](Dashboard-Integration) | Personal, Drohnen und Flüge mit der anderen App austauschen |
+| [UAV-BOS](UAV-BOS) | Missionen, Flughöhen und Flugdaten aus UAV-BOS nutzen |
+| [Updates](Updates) | Neue Version sicher installieren (Admin) |
+| [Hinweise im Menü](Kopfzeilen-Benachrichtigungen) | Menü, Hinweise auf neue Versionen, helle und dunkle Ansicht |
+| [Über](Über) | Version, Kontakt und Lizenz |
+| [Changelog](Changelog) | Änderungen aller Versionen |
 
 ---
 
 ## Tipps für die Nutzung
 
-- **Personal und Drohnen**: Legen Sie unter [Personal verwalten](Personal-verwalten) und [Drohnen verwalten](Drohnen-verwalten) mindestens die nötigen Personen und Drohnen an, bevor Sie den ersten Einsatz starten.
-- **GPS**: Beim Anlegen eines neuen Einsatzes können Sie die Adresse per „Adresse per GPS ermitteln“ automatisch setzen.
-- **QR-Code**: Auf der Startseite wird ein QR-Code für den Lese-Modus angezeigt – damit können Außenstehende die Dokumentation ohne Login einsehen.
-- **Dashboard-Integration**: Wenn Sie das [Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch) nutzen, können Sie in der [Einrichtung](Einrichtung) oder unter [Dashboard-Integration](Dashboard-Integration) die API-URL und optional einen Token hinterlegen. Dann werden Piloten, Drohnen und Flugstandorte vom Dashboard übernommen.
+- **Vor dem ersten Einsatz**: Legen Sie Personal und Drohnen an. Ohne Personal lässt sich kein Einsatz starten, denn Gruppenführung und Dokumentation sind Pflicht.
+- **Einsatzort**: Beim neuen Einsatz übernimmt „Mein Standort“ die Position des Geräts. Mit „Auf Karte wählen“ suchen Sie den Ort auf der Karte.
+- **Mitlesen**: Der QR-Code auf der Startseite öffnet nur den angezeigten Einsatz und erlaubt keine Änderungen.
+- **Sicherung**: Laden Sie als Admin regelmäßig die Datenbank unter [Verwaltung](Verwaltung) herunter.
 
 ---
 

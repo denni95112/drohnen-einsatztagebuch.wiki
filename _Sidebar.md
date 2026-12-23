@@ -20,12 +20,14 @@
 - [PDF-Export](PDF-Export)
 - [Lese-Modus und QR-Code](Lese-Modus-QR-Code)
 
-**Admin & Integration**
-- [Admin-Login](Admin-Login)
-- [Dashboard-Integration](Dashboard-Integration)
+**Verwaltung & Verbindungen**
+- [Als Admin anmelden](Admin-Login)
+- [Verwaltung](Verwaltung)
+- [Flug- und Dienstbuch](Dashboard-Integration)
+- [UAV-BOS](UAV-BOS)
 - [Updates](Updates)
 
 **Sonstiges**
-- [Kopfzeilen-Benachrichtigungen](Kopfzeilen-Benachrichtigungen)
+- [Hinweise im Menü](Kopfzeilen-Benachrichtigungen)
 - [Über](Über)
 - [Changelog](Changelog)

@@ -1,47 +1,41 @@
 # Drohnen verwalten
 
-Auf der Seite **Drohnen verwalten** legen Sie die Drohnen an, die in der Einsatzdokumentation (z.B. bei Quick Actions „Drohnenstart“ / „Drohnenlandung“) zur Auswahl stehen. Der Zugriff ist nur für **Administratoren** möglich.
+Auf der Seite **„Drohnen“** legen Sie die Drohnen Ihrer Einheit an. Jede bekommt im laufenden Einsatz eine eigene Karte für Start, Landung und Meldungen, siehe [Dokumentation](Dokumentation). Der Zugriff ist nur für **Administratoren** möglich.
+
+![Liste der Drohnen](images/drohnen.png)
 
 ---
 
-## Neue Drohne anlegen (ohne Dashboard-Integration)
+## Drohne anlegen
 
-1. Geben Sie den **Namen der Drohne** ein (z.B. „DJI Mavic 3“, „Drohne 1“).
-2. Klicken Sie auf **„Hinzufügen“**.
-
-Die Drohne steht danach in der [Dokumentation](Dokumentation) bei den Quick Actions zur Auswahl.
-
----
-
-## Vorhandene Drohnen
-
-In der Tabelle sehen Sie alle Drohnen mit:
-
-- **ID**
-- **Name**
-- **Aktion** – Bearbeiten/Löschen (nur wenn keine Dashboard-Integration aktiv ist)
+1. Auf **„Drohne anlegen“** klicken.
+2. Den **Namen** eingeben, z. B. „Matrice 30T“. Er steht in jedem Protokolleintrag dieser Drohne.
+3. Mit **„Drohne anlegen“** speichern.
 
 ---
 
-## Drohnen löschen
+## Drohne bearbeiten oder löschen
 
-- **Löschen** – Eine Drohne kann entfernt werden. Wenn sie bereits in Dokumentationseinträgen verwendet wurde, bleiben die Einträge erhalten; die Zuordnung kann historisch angezeigt werden.
+- **Bearbeiten**: Namen ändern, dann „Änderungen speichern“. Vorhandene Protokolleinträge behalten den alten Namen.
+- **Löschen**: Entfernt die Drohne nach einer Rückfrage. Protokolleinträge früherer Einsätze bleiben erhalten.
+
+Löschen Sie keine Drohne, die gerade in der Luft ist. Ihre Karte verschwindet, und die Landung lässt sich nur noch als eigener Eintrag festhalten.
 
 ---
 
-## Wenn die Dashboard-Integration aktiv ist
+## Mit dem Flug- und Dienstbuch
 
-Wenn die [Dashboard-Integration](Dashboard-Integration) (Flug-Dienstbuch per API) konfiguriert ist, werden die **Drohnen aus dem Flug-Dienstbuch** angezeigt. Die Seite zeigt dann:
+Mit aktiver [Verbindung zum Flug- und Dienstbuch](Dashboard-Integration) kommen die Drohnen aus dem [Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch). Die Seite zeigt dann den Hinweis:
 
-- **Diese Daten werden vom Flug-Dienstbuch per API bereitgestellt. Bearbeitung nur im Flug-Dienstbuch möglich.**
+> Die Drohnen kommen aus dem Flug- und Dienstbuch. Ändern kannst du sie nur dort.
 
-In diesem Fall legen Sie Drohnen im [Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch) unter „Drohnen verwalten“ an und bearbeiten sie dort.
+Ein Eintrag „Simulator“ wird ausgelassen.
 
 ---
 
 ## Hinweise
 
-- **Admin-Rechte**: Die Drohnenverwaltung ist nur nach [Admin-Login](Admin-Login) erreichbar.
-- Für die Quick Actions in der [Dokumentation](Dokumentation) sollte mindestens eine Drohne (lokal oder über API) vorhanden sein.
+- Die Seite erreichen Sie nach dem [Admin-Login](Admin-Login) über **„Drohnen“** im Menü.
+- Mit [UAV-BOS](UAV-BOS) können Sie Ihre Drohnen den Geräten dort zuordnen. Die Karte zeigt dann die Flughöhe an. Mit aktiver Verbindung zum Flug- und Dienstbuch geht das nicht.
 
 ---

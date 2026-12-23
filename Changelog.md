@@ -1,28 +1,31 @@
 # Changelog
 
-Der **Changelog** listet alle **Änderungen und Updates** der Anwendung chronologisch auf.
+Der **Changelog** listet alle Versionen der App auf, die neueste zuerst. Oben steht, welche Version installiert ist.
 
 ---
 
 ## Was wird angezeigt?
 
-Für jede Version sehen Sie in der Regel:
+Zu jeder Version sehen Sie die **Versionsnummer**, das **Datum** und, soweit vorhanden:
 
-- **Versionsnummer** und **Datum**
-- **Neue Features** – Was wurde hinzugefügt?
-- **Bugfixes** – Was wurde repariert?
-- **Änderungen** – Sonstige Anpassungen (z.B. Umstrukturierung, Sicherheit)
+- **Neu** – neue Funktionen
+- **Geändert** – geändertes Verhalten
+- **Behoben** – beseitigte Fehler
 
 ---
 
 ## Wo finde ich den Changelog?
 
-In der Anwendung: Über das Menü **Über** (oder **About**) – dort ist in der Regel ein Link **„Changelog anzeigen“** oder Sie wählen die Seite **Changelog** aus dem Menü.
+Nach der [Anmeldung](Anmeldung-Login):
+
+- unten auf jeder Seite über den Link **„Changelog“** neben der Versionsnummer
+- im Menü unter **„Über die App“** über **„Changelog ansehen“**
+- als Admin unter [Verwaltung](Verwaltung) im Bereich „Updates“
 
 ---
 
-## Tipp
+## Änderungen einer neuen Version
 
-Schauen Sie regelmäßig in den Changelog, um zu erfahren, welche neuen Funktionen verfügbar sind und ob ein [Update](Updates) sinnvoll ist.
+Der Changelog in der App reicht bis zur installierten Version. Was eine neuere Version ändert, sehen Admins vor dem [Update](Updates) im Update-Tool. Alle anderen finden es bei den [Releases auf GitHub](https://github.com/denni95112/drohnen-einsatztagebuch/releases).
 
 ---

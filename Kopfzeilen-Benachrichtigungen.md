@@ -1,36 +1,40 @@
-# Kopfzeilen-Benachrichtigungen
+# Hinweise im Menü
 
-In der **Kopfzeile** (Header) der Anwendung können neben Logo und Titel verschiedene **Elemente** erscheinen. Diese weisen Sie auf wichtige Hinweise oder Aktionen hin.
-
----
-
-## Welche Elemente gibt es?
-
-### 1. Wiki-Link
-
-Ein Link **„Wiki“** führt zur ausführlichen Anleitung (dieses Wiki) auf GitHub. So können Sie schnell die Dokumentation öffnen.
+Hinweise wie „neue Version verfügbar“ stehen seit Version 1.1.5 im **Menü** und nicht mehr in einer Kopfzeile.
 
 ---
 
-### 2. Neue Version verfügbar (Glocke 🔔 und „Neu“)
+## Wo ist das Menü?
 
-**Wann erscheint es?**  
-Wenn eine **neuere Version** der Anwendung auf GitHub verfügbar ist.
+- **Am Computer**: links am Rand
+- **Am Handy und auf schmalen Bildschirmen**: unten. „Start“, „Einsatz“, „Neu“ und für Admins „Einsätze“ sind direkt erreichbar, alles Weitere unter **„Mehr“**.
 
-**Bedeutung:**  
-Es gibt ein Update – neue Funktionen oder Fehlerbehebungen.
-
-**Was tun?**
-- **Als Admin**: Ein Klick führt Sie zum **Update-Tool** innerhalb der Anwendung (`updater/updater_page.php`), über das Sie das Update durchführen können. Siehe [Updates](Updates).
-- **Als normaler Nutzer**: Ein Klick öffnet die GitHub-Seite mit den Releases in einem neuen Tab. Sie können die neue Version dort ansehen; die Installation muss ein Administrator vornehmen.
+<img src="images/handy-startseite.png" alt="Startseite am Handy mit Menü am unteren Rand" width="300">
 
 ---
 
-## Übersicht
+## Hinweise
 
-| Element | Bedeutung | Aktion |
-|--------|-----------|--------|
-| Wiki | Link zur Anleitung | Wiki im Browser öffnen |
-| Glocke + „Neu“ | Neue Version verfügbar | Admin: Update-Tool öffnen / Nutzer: GitHub öffnen |
+| Hinweis | Bedeutung | Aktion |
+|---------|-----------|--------|
+| **Punkt bei „Einsatz“** | Der neueste Einsatz läuft noch. | „Einsatz“ öffnet die [Dokumentation](Dokumentation) dieses Einsatzes. |
+| **„Version … verfügbar“** mit Glocke und Punkt | Auf GitHub gibt es eine neuere Version. | **Admin**: öffnet das [Update-Tool](Updates). **Nutzer**: öffnet das Release auf GitHub; installieren muss es ein Admin. |
+| **Punkt bei „Mehr“** (Handy) | Im Menü darunter steht der Hinweis auf eine neue Version. | „Mehr“ antippen. |
+
+Die App sucht höchstens einmal pro Stunde nach einer neuen Version. Ist GitHub nicht erreichbar, versucht sie es nach 10 Minuten erneut. Beta-Versionen werden nicht gemeldet.
+
+---
+
+## Weitere Einträge
+
+| Eintrag | Funktion |
+|---------|----------|
+| **„Dunkle Ansicht“ / „Helle Ansicht“** | Wechselt die Darstellung. Die Wahl gilt für diesen Browser. Ohne eigene Wahl richtet sich die App nach der Einstellung des Geräts. |
+| **„Hilfe“** | Öffnet dieses Wiki. |
+| **„Über die App“** | Version, Kontakt und Lizenz, siehe [Über](Über). |
+| **„Abmelden“** | Beendet die [Anmeldung](Anmeldung-Login) auf diesem Gerät. |
+| **„Flug- und Dienstbuch“** | Wechselt zur anderen App. Erscheint nur, wenn deren Adresse [eingetragen](Dashboard-Integration) ist. |
+
+Admins sehen außerdem „Einsätze“, „Personal“, „Drohnen“ und „Verwaltung“. Siehe [Als Admin anmelden](Admin-Login).
 
 ---

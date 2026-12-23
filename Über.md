@@ -1,20 +1,18 @@
-# Über
+# Über die App
 
-Die Seite **Über** informiert über das Projekt und die Anwendung.
+Die Seite **„Über die App“** nennt die installierte Version, den Kontakt zum Projekt und die Lizenz. Sie öffnen sie nach der Anmeldung im Menü oder unten auf jeder Seite.
 
 ---
 
 ## Was finden Sie dort?
 
-- **Autor** – Dennis Bögner, mit Link zum GitHub-Profil
-- **Projekt** – Website und E-Mail für Kontakt
-- **Version** – Aktuelle Version der Anwendung und Link zum [Changelog](Changelog)
-- **Verwandte Projekte** – Links zu:
+- **Version** – oben auf der Seite, mit der Schaltfläche „Changelog ansehen“ zum [Changelog](Changelog)
+- **Projekt und Kontakt** – Autor Dennis Bögner, Website, E-Mail, GitHub und der Spendenlink „Projekt unterstützen“
+- **Verwandte Projekte** – mit Links zu GitHub:
+  - Drohnen-Einsatztagebuch (diese App)
   - Drohnen-Flug-und-Dienstbuch
-  - Drohnen-Einsatztagebuch (dieses Projekt)
-  - Drone Mission Mapper
-- **Lizenz** – MIT-Lizenz (Open Source)
-- **Unterstützung** – Option, den Entwickler finanziell zu unterstützen
+  - Drone Mission Mapper (zurzeit als Beta)
+- **Lizenz** – MIT License, der Text lässt sich aufklappen
 
 ---
 

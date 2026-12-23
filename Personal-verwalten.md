@@ -1,39 +1,45 @@
 # Personal verwalten
 
-Auf der Seite **Personal verwalten** legen Sie die Personen an, die als Gruppenführer, dokumentierende Person oder anwesendes Personal bei Einsätzen auswählbar sind. Der Zugriff ist nur für **Administratoren** möglich.
+Auf der Seite **„Personal“** legen Sie die Personen an, die Einsätze führen, dokumentieren und fliegen. Der Zugriff ist nur für **Administratoren** möglich.
+
+![Personal mit Schaltflächen zum Bearbeiten und Löschen](images/personal.png)
 
 ---
 
-## Neuen Eintrag anlegen (ohne Dashboard-Integration)
+## Person anlegen
 
-1. Geben Sie **Vorname** und **Nachname** ein.
-2. Optional: **Dashboard-ID** – nur relevant, wenn Sie später eine [Dashboard-Integration](Dashboard-Integration) nutzen und Personen aus dem Flug-Dienstbuch abgleichen wollen.
-3. Klicken Sie auf **„Hinzufügen“**.
+1. Auf **„Person anlegen“** klicken.
+2. **Vorname** und **Nachname** eingeben.
+3. **ID im Flug- und Dienstbuch** frei lassen, wenn Sie keine Flüge übertragen.
+4. Mit **„Person anlegen“** speichern.
 
-Das Personal erscheint danach bei [Neuer Einsatz](Neuer-Einsatz) und in der [Dokumentation](Dokumentation) in den Auswahlfeldern (Gruppenführer, dokumentierende Person, anwesendes Personal).
-
----
-
-## Personal bearbeiten oder löschen
-
-- **Bearbeiten** – Vorname, Nachname und optional Dashboard-ID können geändert werden.
-- **Löschen** – Ein Eintrag kann entfernt werden. Achtung: Wenn die Person bereits in Einsätzen referenziert ist, kann das Löschen die Anzeige historischer Daten beeinflussen.
+Die Person steht danach bei [Neuer Einsatz](Neuer-Einsatz) und in der [Dokumentation](Dokumentation) zur Auswahl.
 
 ---
 
-## Wenn die Dashboard-Integration aktiv ist
+## Person bearbeiten oder löschen
 
-Wenn die [Dashboard-Integration](Dashboard-Integration) (Flug-Dienstbuch per API) konfiguriert ist, werden die **Piloten aus dem Flug-Dienstbuch** als Personal verwendet. Die Seite zeigt dann eine Hinweismeldung:
+- **Bearbeiten**: Name und ID ändern, dann „Änderungen speichern“. Der neue Name gilt auch für Gruppenführung, Dokumentation und anwesendes Personal früherer Einsätze. Protokolleinträge behalten den alten Namen.
+- **Löschen**: Entfernt die Person nach einer Rückfrage.
 
-- **Diese Daten werden vom Flug-Dienstbuch per API bereitgestellt. Bearbeitung nur im Flug-Dienstbuch möglich.**
+> [!WARNING]
+> Eine gelöschte Person fehlt auch bei früheren Einsätzen und in neu erstellten [PDF-Berichten](PDF-Export): als Gruppenführer, als dokumentierende Person und beim anwesenden Personal. Nur die Protokolleinträge bleiben unverändert. Laden Sie vorher die Berichte herunter, die Sie noch brauchen.
 
-In diesem Fall können Sie Personal nicht im Einsatztagebuch anlegen oder bearbeiten – nur im [Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch) unter „Piloten verwalten“.
+---
+
+## Mit dem Flug- und Dienstbuch
+
+Mit aktiver [Verbindung zum Flug- und Dienstbuch](Dashboard-Integration) kommt das Personal aus dem [Drohnen-Flug-und-Dienstbuch](https://github.com/denni95112/drohnen-flug-und-dienstbuch). Die Seite zeigt dann den Hinweis:
+
+> Das Personal kommt aus dem Flug- und Dienstbuch. Ändern kannst du es nur dort unter „Piloten“.
+
+Deaktivierte Piloten werden nicht angezeigt und stehen bei neuen Einsätzen nicht zur Auswahl.
 
 ---
 
 ## Hinweise
 
-- Mindestens **zwei Personen** (oder bei API: Piloten) sollten vorhanden sein, damit Sie bei [Neuer Einsatz](Neuer-Einsatz) Gruppenführer und dokumentierende Person auswählen können.
-- **Admin-Rechte**: Die Personalverwaltung ist nur nach [Admin-Login](Admin-Login) erreichbar.
+- Für einen Einsatz brauchen Sie mindestens **eine Person**. Sie kann Gruppenführung und Dokumentation zugleich übernehmen.
+- Die Seite erreichen Sie nach dem [Admin-Login](Admin-Login) über **„Personal“** im Menü.
 
 ---
