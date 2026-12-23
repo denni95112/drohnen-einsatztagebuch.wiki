@@ -19,7 +19,7 @@ Das Drohnen-Einsatztagebuch ist eine Webanwendung, mit der Sie:
 Die Anwendung ist webbasiert: Sie öffnen sie im Browser am Computer, Tablet oder Handy.
 
 > [!WARNING]
-> **Update von Version 1.1.4 oder älter?** Der alte Updater kann Ihre Datenbank löschen. Lesen Sie vorher die Seite [Updates](Updates).
+> **Update von Version 1.1.5 oder älter?** Der alte Updater kann Ihre Datenbank oder Programmdateien löschen. Lesen Sie vorher die Seite [Updates](Updates).
 
 ---
 

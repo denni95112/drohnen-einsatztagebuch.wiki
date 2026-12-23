@@ -3,14 +3,14 @@
 Admins installieren neue Versionen mit dem **Update-Tool** direkt in der App.
 
 > [!WARNING]
-> **Vor dem Update von Version 1.1.4 oder älter unbedingt lesen:** Der Updater dieser Versionen löscht Dateien, die nicht zum Release gehören. Liegt die Datenbank im Programmordner (z. B. `einsatzbuch.db`), **wird sie beim Update gelöscht**. Auch die `.htaccess` wird gelöscht, danach ist die App unter Apache nicht mehr erreichbar.
+> **Vor dem Update von Version 1.1.5 oder älter unbedingt lesen:** Der Updater bis 1.1.4 löscht Dateien, die nicht zum Release gehören. Liegt die Datenbank im Programmordner (z. B. `einsatzbuch.db`), **wird sie beim Update gelöscht**. Auch die `.htaccess` wird gelöscht, danach ist die App unter Apache nicht mehr erreichbar. Der Updater von 1.1.5 löscht Programmdateien, wenn das Release auf dem Server nicht vollständig entpackt wurde.
 >
 > So geht es sicher:
-> 1. Als Admin auf der Startseite „Administration“ öffnen, die Datenbank herunterladen und aufbewahren.
+> 1. Als Admin auf der Startseite „Administration“ (ab 1.1.5 „Verwaltung“) öffnen, die Datenbank herunterladen und aufbewahren.
 > 2. Die Datei `updater/updater.php` auf dem Server durch die Datei aus dem [neuen Release](https://github.com/denni95112/drohnen-einsatztagebuch/releases/latest) ersetzen. Sie liegt dort in „Source code (zip)“.
 > 3. Erst danach das Update starten.
 >
-> Der Updater ab Version 1.1.5 hat diesen Fehler nicht mehr. Der alte Updater ersetzt sich aber **nicht selbst**: Haben Sie ohne Schritt 2 auf 1.1.5 aktualisiert, ersetzen Sie `updater/updater.php` nachträglich, bevor Sie das nächste Update starten.
+> Der Updater ab Version 1.1.6 hat diese Fehler nicht mehr. Der Updater bis 1.1.4 ersetzt sich aber **nicht selbst**: Haben Sie damit ohne Schritt 2 aktualisiert, ersetzen Sie `updater/updater.php` nachträglich, bevor Sie das nächste Update starten.
 
 ---
 
@@ -57,6 +57,15 @@ Starten Sie kein Update während eines laufenden Einsatzes.
 - Meldet das Update-Tool einen Zertifikatsfehler (z. B. PHP unter Windows), legen Sie die Datei [cacert.pem](https://curl.se/ca/cacert.pem) in den Programmordner.
 
 Der Ablauf wird in `logs/updater.log` protokolliert.
+
+---
+
+## Wenn es nicht klappt
+
+| Problem | Lösung |
+|---------|--------|
+| **App nach dem Update nicht erreichbar**, z. B. „View file not found“ | Es fehlen Programmdateien. Spielen Sie die Version [von Hand](#manuelles-update) noch einmal ein. Ihre Daten bleiben erhalten |
+| **„Das Release konnte nicht vollständig entpackt werden“** | Auf dem Server fehlt Speicherplatz, auch im temporären Ordner von PHP. An der App wurde nichts geändert |
 
 ---
 
