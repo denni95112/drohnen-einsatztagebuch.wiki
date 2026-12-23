@@ -23,14 +23,19 @@ Beim Abschließen eines Einsatzes entsteht kein PDF. Laden Sie es danach mit „
 
 <img src="images/pdf-bericht.png" alt="Erste Seite eines Einsatzberichts" width="500">
 
-- Name der Einheit
-- Einsatznummer, Adresse, GPS-Koordinaten und Art des Einsatzes
+- Name der Einheit und Ihr Logo (aus der [Verwaltung](Verwaltung))
+- Art des Einsatzes, Adresse, Einsatznummer, Koordinaten
+- Beginn, Ende und Dauer
 - Gruppenführer und dokumentierende Person
-- Beginn und Ende (bei laufenden Einsätzen ist das Ende leer)
 - Anwesendes Personal
-- Dokumentation: alle Protokolleinträge mit Nummer und Zeitpunkt, der älteste zuerst
+- Protokoll: alle Einträge mit Nummer und Uhrzeit, der älteste zuerst. Geht der Einsatz über Mitternacht, steht das Datum dazwischen
+- Unten auf jeder Seite: Einsatznummer, Erstellungszeit und Seitenzahl
+
+Läuft der Einsatz noch, ist der Bericht als **vorläufig** gekennzeichnet. Leere Angaben fehlen im Bericht.
 
 Ist dem Einsatz eine UAV-BOS-Mission zugeordnet, folgen Missionsdaten, eingesetzte Drohnen, Flugroute und Flugbücher, siehe [UAV-BOS](UAV-BOS).
+
+<img src="images/pdf-uavbos.png" alt="Flugroute und Flugbücher im Einsatzbericht" width="500">
 
 ---
 

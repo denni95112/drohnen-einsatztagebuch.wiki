@@ -9,7 +9,7 @@ Die Anbindung an **UAV-BOS** ist optional. Damit können Sie:
 Die App liest nur Daten aus UAV-BOS und ändert dort nichts.
 
 > [!NOTE]
-> Die Anbindung ist neu in Version 1.1.5 und wurde bisher **nur gegen eine nachgebildete Schnittstelle getestet**, nicht gegen das echte UAV-BOS. Probieren Sie sie vor dem ersten Einsatz aus. Rückmeldungen sind als [GitHub-Issue](https://github.com/denni95112/drohnen-einsatztagebuch/issues) willkommen, auch wenn alles klappt. Schreiben Sie keine API-Keys oder Einsatzdaten hinein.
+> Verwenden Sie mindestens **Version 1.1.7**. Rückmeldungen sind als [GitHub-Issue](https://github.com/denni95112/drohnen-einsatztagebuch/issues) willkommen. Schreiben Sie keine API-Keys oder Einsatzdaten hinein.
 
 ---
 
@@ -20,11 +20,11 @@ Dafür brauchen Sie einen [Admin-Login](Admin-Login) und einen API-Key von UAV-B
 <img src="images/verwaltung-uavbos.png" alt="Verbindung zu UAV-BOS in der Verwaltung" width="400">
 
 1. **[„Verwaltung“](Verwaltung)** öffnen und zu **„Verbindung zu UAV-BOS“** gehen.
-2. **Adresse** der UAV-BOS-API eintragen, z. B. `https://customer-api.beta.uav-bos.de`.
+2. **Adresse** der UAV-BOS-API eintragen, z. B. `https://customer-api.beta.uav-bos.de` (ohne `/v1`).
 3. **API-Key** eintragen.
 4. Optional: **LocationIQ-Key für die Karte im PDF** eintragen, siehe [Karte und Datenweitergabe](#karte-und-datenweitergabe).
-5. Auf **„Verbindung testen“** klicken. Der Test prüft nur, ob der API-Key Missionen lesen darf.
-6. **„Verbindung verwenden“** ankreuzen und auf **„Verbindung speichern“** klicken.
+5. Auf **„Verbindung testen“** klicken. Der Test prüft alle nötigen Rechte des API-Keys und nennt fehlende.
+6. **„Verbindung verwenden“** ankreuzen und auf **„Verbindung speichern“** klicken. Danach zeigen Punkte im Feld, dass ein Key gespeichert ist.
 
 ### Rechte des API-Keys
 
@@ -76,8 +76,8 @@ Ist die Seite auf keinem Gerät geöffnet, werden keine Höhen aufgezeichnet. Da
 | Abschnitt | Inhalt |
 |-----------|--------|
 | **Stammdaten** | Stichwort, Status, Priorität, Beginn, Ende, Adresse, Koordinaten und Bemerkung der Mission |
-| **Eingesetzte Drohnen** | Gerät, Seriennummer, Zuordnung, Anzahl der Flüge, Flugzeit, maximale Höhe |
-| **Flugroute** | Karte mit den Flugwegen (nur mit LocationIQ-Key) |
+| **Eingesetzte Drohnen** | Gerät, Seriennummer, Zuordnung, Anzahl der Flüge, Flugzeit, maximale Höhe. Auch Drohnen anderer Einheiten und Gast-Drohnen |
+| **Flugroute** | Karte mit den Flugwegen der Drohnen (nur mit LocationIQ-Key) |
 | **Flugbücher** | Gerät, Pilot, Start, Ende, Dauer, Notizen und Mängel sowie die gesamte Flugzeit |
 
 Die App ruft die Daten bei jedem Erstellen des PDFs neu ab. Läuft die Mission in UAV-BOS noch, sind sie im Bericht als vorläufig gekennzeichnet.
@@ -86,14 +86,14 @@ Die App ruft die Daten bei jedem Erstellen des PDFs neu ab. Läuft die Mission i
 
 ## Karte und Datenweitergabe
 
-Die Karte erzeugt der externe Dienst **LocationIQ**. Dafür brauchen Sie dort einen eigenen API-Key.
+Den Kartenhintergrund liefert der externe Dienst **LocationIQ**, die Flugwege zeichnet die App selbst ein. Dafür brauchen Sie dort einen eigenen API-Key.
 
 > [!IMPORTANT]
-> Mit LocationIQ-Key überträgt die App bei jedem PDF eines Einsatzes mit Mission die **Flugroute samt Start- und Endpunkt an LocationIQ**. Klären Sie vorher, ob das für Ihre Einsatzdaten zulässig ist.
+> Mit LocationIQ-Key ruft die App bei jedem PDF eines Einsatzes mit Mission den **Kartenausschnitt bei LocationIQ** ab. LocationIQ erfährt dadurch die ungefähre Lage des Einsatzorts, aber nicht die Flugwege. Klären Sie vorher, ob das für Ihre Einsatzdaten zulässig ist.
 
 - **Ohne Key** wird nichts an LocationIQ übertragen. Im PDF steht dann statt der Karte ein Hinweis.
 - **Key wieder entfernen**: Ein leeres Feld behält den gespeicherten Key. Löschen Sie ihn in der Datei `config/config.php` auf dem Server unter `locationiq`.
-- **Vereinfachte Route**: Lange Flugwege werden auf höchstens 120 Punkte je Linie verkürzt. Sprünge von mehr als 100 m am Anfang oder Ende gelten als GPS-Fehler und werden abgeschnitten. Die Karte ist kein genauer Nachweis des Flugwegs.
+- **Darstellung**: Ein grüner Punkt markiert den Beginn, ein roter das Ende der Aufzeichnung jeder Drohne. Sprünge von mehr als 100 m werden nicht verbunden, am Anfang oder Ende gelten sie als GPS-Fehler und werden abgeschnitten. Wege von Helfern, Fahrzeugen und Fernsteuerungen sind nicht enthalten. Die Karte ist kein genauer Nachweis des Flugwegs.
 
 ---
 
